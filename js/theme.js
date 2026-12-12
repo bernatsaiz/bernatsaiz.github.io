@@ -1,17 +1,14 @@
-/* Light / dark (12 Dec 2026). The site follows the system setting (css/style.css, prefers-color-scheme); this script
-   only adds a choice on top of it. It runs in the <head>, before the page is drawn, so a stored choice never flashes
-   the other palette. Then it puts one small button at the end of every nav bar. Without JavaScript the site still
-   follows the system; there is simply no button. */
+/* Light / dark (12 Dec 2026). The site opens light for everyone, whatever the system setting (Bernat); dark is a choice,
+   made with the button this script puts at the end of every nav bar, and kept for later visits. It runs in the <head>,
+   before the page is drawn, so a stored choice never flashes the light palette. Without JavaScript the site is light. */
 (function () {
   var root = document.documentElement, KEY = "theme";
-  var sys = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
-  if (stored === "dark" || stored === "light") root.setAttribute("data-theme", stored);
+  if (stored === "dark") root.setAttribute("data-theme", "dark");
 
   function isDark() {
-    var t = root.getAttribute("data-theme");
-    return t ? t === "dark" : !!(sys && sys.matches);
+    return root.getAttribute("data-theme") === "dark";
   }
 
   var ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">' +
@@ -30,12 +27,12 @@
   }
 
   function toggle() {
-    var next = isDark() ? "light" : "dark";
-    if (sys && (next === "dark") === sys.matches) { root.removeAttribute("data-theme"); try { localStorage.removeItem(KEY); } catch (e) {} }
-    else { root.setAttribute("data-theme", next); try { localStorage.setItem(KEY, next); } catch (e) {} }
+    if (isDark()) { root.removeAttribute("data-theme"); try { localStorage.removeItem(KEY); } catch (e) {} }
+    else { root.setAttribute("data-theme", "dark"); try { localStorage.setItem(KEY, "dark"); } catch (e) {} }
     sync();
     document.dispatchEvent(new Event("themechange"));
   }
+
 
   function add() {
     var bars = document.querySelectorAll(".nav"), navs = [];
@@ -61,6 +58,5 @@
     sync();
   }
 
-  if (sys && sys.addEventListener) sys.addEventListener("change", sync);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
 })();

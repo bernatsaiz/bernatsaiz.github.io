@@ -145,6 +145,4 @@
   if (!fields.length) toggle.remove();
   function retheme() { fields.forEach(function (f) { if (prepare(f)) draw(f); }); }
   document.addEventListener("themechange", retheme);
-  var sysDark = window.matchMedia("(prefers-color-scheme: dark)");
-  if (sysDark.addEventListener) sysDark.addEventListener("change", retheme);
 })();

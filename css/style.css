@@ -33,8 +33,6 @@
   --text: "Inter", "Inter fallback", system-ui, sans-serif;
   --cap: -0.33em;
 }
-@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  color-scheme: dark; --ink: #ececec; --paper: #121212; --link: #9aa6ff; --grey: #a3a3a3; --line: #2e2e2e; --slot: #262626; --chip: #2a2a2a; --stage: #1b1b1b; --block: #080e3a; } }
 @media screen { :root[data-theme="dark"] {
   color-scheme: dark; --ink: #ececec; --paper: #121212; --link: #9aa6ff; --grey: #a3a3a3; --line: #2e2e2e; --slot: #262626; --chip: #2a2a2a; --stage: #1b1b1b; --block: #080e3a; } }
 @media (min-width: 1793px) { :root { --pad: calc((100vw - 1600px) / 2); } }
@@ -149,7 +147,6 @@ body > header.nav:not(.nav--float).is-stuck { box-shadow: 0 1px 0 var(--line); }
 .row__did { max-width: 64ch; margin-top: var(--s2); font-size: 16px; line-height: 1.5; color: var(--grey); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s3) 0 0; padding: 0; list-style: none; }
 .tag { padding: 3px 9px 2px; border: 1px solid hsl(var(--h, 0) 40% 78%); border-radius: 0; font-family: var(--title); font-size: 13px; font-weight: 500; line-height: 1.5; letter-spacing: 0.01em; color: hsl(var(--h, 0) 45% 34%); }
-@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag:not(.tag--internship) { border-color: hsl(var(--h) 30% 34%); color: hsl(var(--h) 65% 80%); } }
 @media screen { :root[data-theme="dark"] .tag:not(.tag--internship) { border-color: hsl(var(--h) 30% 34%); color: hsl(var(--h) 65% 80%); } }
 .tag--data-visualization, .tag--data-journalism { --h: 231; } .tag--information-design { --h: 24; } .tag--infographics { --h: 7; }
 .tag--visual-design { --h: 312; } .tag--ux { --h: 186; } .tag--print { --h: 28; } .tag--web { --h: 141; } .tag--social { --h: 47; }
