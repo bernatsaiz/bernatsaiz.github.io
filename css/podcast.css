@@ -1,0 +1,244 @@
+/* Destruir la democràcia (12–13 Dec 2026). Only destruir-la-democracia.html loads this file.
+   The page keeps the site's frame (nav, white header, footer) and has two parts, opened in the site's own type:
+   Part 01, the podcast, in its own world (its red, its condensed type: Barlow Condensed, SIL OFL, the face of the covers,
+   grain, sparks); Part 02, the visual identity, back on white. Under the header, the key art, full bleed, with sparks.
+   The episode bands darken episode by episode (the brand's decay) and the last one, Rescat, comes back to the brand red
+   (the recovery). Players, transcripts, sparks: js/podcast.js. */
+
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-medium.woff") format("woff"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-semibold.woff") format("woff"); font-weight: 600; font-display: swap; }
+
+/* ---- The header's way into the two parts: two pills, not on the grid, so they don't read as columns */
+.dd-jump { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s6); }
+.dd-jump a { display: inline-flex; align-items: baseline; gap: 10px; padding: 12px 22px 12px 20px; border: 1px solid var(--ink); border-radius: 999px; font-family: var(--title); font-size: var(--t-s); font-weight: 500; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; transition: background 0.15s ease, color 0.15s ease; }
+.dd-jump a::after { content: "\2193"; }
+.dd-jump a:hover { background: var(--ink); color: var(--paper); }
+.dd-jump__n { color: var(--grey); font-variant-numeric: tabular-nums; }
+.dd-jump a:hover .dd-jump__n { color: var(--paper); opacity: 0.7; }
+html { scroll-padding-top: var(--nav); }
+@media (prefers-reduced-motion: no-preference) { html:has(.dd) { scroll-behavior: smooth; } }
+
+/* ---- The key art, full bleed, right under the header: what you see first */
+.dd-key { position: relative; isolation: isolate; height: min(56.25vw, 88vh); margin: var(--s7) 0 0; overflow: hidden; background: #c71b1b; }
+.dd-key img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.dd-key .dd-sparks { z-index: 1; }
+.dd-key::after { content: ""; position: absolute; inset: 0; z-index: 2; background: url("../img/ddd-grain.webp"); opacity: 0.8; mix-blend-mode: overlay; pointer-events: none; }
+.dd-key figcaption { position: absolute; right: var(--pad); bottom: var(--s3); z-index: 3; font-size: 15px; color: rgba(255, 255, 255, 0.85); }
+
+/* ---- Part 01 */
+.dd {
+  --cond: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --red: #c71b1b;              /* sampled from the covers */
+  --soft: rgba(255, 255, 255, 0.8);
+  --faint: rgba(255, 255, 255, 0.62);
+  --rule: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.dd ::selection { background: #fff; color: var(--red); }
+.dd :focus-visible { outline-color: #fff; }
+/* Every band: its colour, a little light from below (the fire) and grain, like the print of the covers */
+.dd-band { position: relative; isolation: isolate; padding: var(--s8) var(--pad); background: radial-gradient(120% 70% at 50% 115%, rgba(255, 110, 40, 0.16), transparent 70%), var(--bg, var(--red)); }
+.dd-band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../img/ddd-grain.webp"); opacity: 0.9; mix-blend-mode: overlay; pointer-events: none; }
+.dd-sparks { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.dd-kicker { display: block; font: 600 20px/1.1 var(--cond); letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+
+/* Part openers, in the site's type: "Part 01", the name, one line. Left-aligned, off the three-column grid */
+.part__n { font-family: var(--title); font-size: var(--t-s); font-weight: 500; letter-spacing: -0.01em; }
+.part__t { margin-top: var(--s1); font-family: var(--title); font-size: var(--t-xl); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; }
+.part__line { max-width: 30em; margin-top: var(--s2); font-size: var(--t-m); line-height: calc(4 / 3); letter-spacing: -0.015em; }
+.part--dark .part__n, .part--dark .part__line { color: var(--soft); }
+.part--light { padding: var(--s8) var(--pad) 0; }
+.part--light .part__n, .part--light .part__line { color: var(--grey); }
+.part--light + .blocks { padding-top: var(--s7); }
+
+/* 1 · Trailer */
+.dd-top { --bg: #c71b1b; overflow: hidden; }
+.dd-trailer.pl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "btn name name name" "btn line line line" "btn bar time cc";
+  column-gap: var(--s4); row-gap: 0; align-items: center; margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--rule); }
+.dd-trailer__name { grid-area: name; font: 600 32px/1 var(--cond); letter-spacing: 0.02em; text-transform: uppercase; }
+.dd-trailer__line { grid-area: line; max-width: 56ch; margin-top: var(--s1); color: var(--soft); }
+.dd-trailer .pl__btn { grid-area: btn; }
+.dd-trailer .pl__track { grid-area: bar; margin-top: var(--s2); }
+.dd-trailer .pl__time { grid-area: time; margin-top: var(--s2); }
+.dd-trailer .pl__cc { grid-area: cc; margin-top: var(--s2); }
+.dd-trailer audio { grid-column: 2 / -1; grid-row: 3; margin-top: var(--s2); }
+
+/* 2 · How the story is told: the fiction and the non-fiction side by side */
+.dd-how { --bg: #1c0707; }
+.dd-how__t { max-width: 14em; font: 600 clamp(40px, 4.6vw, 72px)/0.92 var(--cond); text-transform: uppercase; text-wrap: balance; }
+.dd-how__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s5); margin-top: var(--s6); }
+.dd-how__part { padding-top: var(--s3); border-top: 1px solid var(--rule); }
+.dd-how__name { display: block; margin-top: var(--s2); font: 600 36px/1 var(--cond); text-transform: uppercase; }
+.dd-how__part p { max-width: 32em; margin-top: var(--s2); font-size: 17px; line-height: 1.5; color: var(--soft); }
+
+/* 3 · Episodes: one band each; cover in column 1, the rest in columns 2–3 */
+.dd-ep { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s5); align-items: start; padding-block: var(--s8); }
+.dd-ep--0 { --bg: #c71b1b; }
+.dd-ep--1 { --bg: #b01818; }
+.dd-ep--2 { --bg: #951414; }
+.dd-ep--3 { --bg: #7a1010; }
+.dd-ep--4 { --bg: #560b0b; }
+.dd-ep--5 { --bg: #c71b1b; }
+.dd-ep__cover { grid-column: 1; grid-row: 1 / span 3; width: 84%; aspect-ratio: 1; background: rgba(0, 0, 0, 0.2); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); }
+.dd-ep__head, .dd-ep__text, .dd-clips { grid-column: 2 / span 2; }
+.dd-ep__title { margin-top: var(--s2); font: 600 clamp(56px, 7.6vw, 128px)/0.86 var(--cond); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; }
+.dd-ep__orig { display: block; margin-top: var(--s3); font: 500 22px/1.1 var(--cond); letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+.dd-ep__text { max-width: 62ch; margin-top: var(--s5); line-height: 1.5; color: var(--soft); }
+.dd-ep__text .ep__text { color: inherit; }
+
+/* Clips: two to a row under the episode text */
+.dd-clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s6); margin: var(--s7) 0 0; padding: 0; list-style: none; }
+.clip { display: flex; flex-direction: column; padding-top: var(--s4); border-top: 1px solid var(--rule); }
+.clip__kind { font: 600 17px/1.1 var(--cond); letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+.clip__who { margin-top: var(--s2); font-size: 16px; line-height: 1.4; color: var(--faint); }
+.clip__who strong { font-weight: 600; color: #fff; }
+.clip .pl { padding-top: var(--s4); }
+
+/* Transcripts. Shut until the clip plays or "Text" is pressed (without JavaScript they show, English and Catalan).
+   One language at a time, chosen in any transcript and kept for all; the sentence being said is white, the rest dimmer. */
+.tr { margin-top: var(--s3); }
+.tr__t { font-size: 16px; line-height: 1.6; color: var(--soft); text-wrap: pretty; }
+.tr__t + .tr__t { margin-top: var(--s2); }
+.dd:not(.is-js) .tr__es, .dd:not(.is-js) .tr__langs { display: none; }
+.dd.is-js .tr:not(.is-open) { display: none; }
+.dd.is-js .tr__t { display: none; margin: 0; }
+.dd.is-js[data-lang="en"] .tr__en, .dd.is-js[data-lang="es"] .tr__es, .dd.is-js[data-lang="ca"] .tr__ca { display: block; }
+.dd.is-js .tr .sn { cursor: pointer; transition: color 0.3s ease, opacity 0.3s ease; }
+.dd.is-js .tr .sn:hover { color: #fff; }
+.tr.is-live .sn { opacity: 0.5; }
+.tr.is-live .sn.is-on { opacity: 0.85; }
+.tr.is-live .sn.is-cur { opacity: 1; color: #fff; }
+.tr.is-open { animation: dd-open 0.3s ease both; }
+@keyframes dd-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.tr__langs { display: flex; gap: 2px; margin-bottom: var(--s2); }
+.tr__langs button { padding: 4px 8px 3px; border: 0; border-radius: 4px; background: none; color: var(--faint); font: 600 14px/1.1 var(--cond); letter-spacing: 0.08em; cursor: pointer; }
+.tr__langs button:hover { color: #fff; }
+.tr__langs button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+/* The trailer's transcript is a subtitle: who speaks, and the sentence being said */
+.tr--subs { margin-top: var(--s5); }
+/* the quote sits on the name, whatever its length: the box keeps the height of three lines and fills from the bottom */
+.dd.is-js .tr--subs.is-open { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(30px + var(--s2) + 3 * 1.35 * clamp(20px, 1.9vw, 26px) + var(--s2) + 23px); }
+.dd.is-js .tr--subs .tr__langs { margin-bottom: auto; padding-bottom: var(--s2); }
+.tr__who { display: none; }
+.dd.is-js .tr--subs .tr__who { display: block; min-height: 1.4em; margin-top: var(--s2); font-size: 16px; line-height: 1.4; color: var(--soft); }
+.tr__who strong { font-weight: 600; color: #fff; }
+.dd.is-js .tr--subs .sn.is-cur::before { content: "\201C"; }
+.dd.is-js .tr--subs .sn.is-cur::after { content: "\201D"; }
+.dd.is-js .tr--subs .tr__ca .sn.is-cur::before, .dd.is-js .tr--subs .tr__es .sn.is-cur::before { content: "\00AB"; }
+.dd.is-js .tr--subs .tr__ca .sn.is-cur::after, .dd.is-js .tr--subs .tr__es .sn.is-cur::after { content: "\00BB"; }
+.dd.is-js .tr--subs .tr__t { max-width: 32em; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; letter-spacing: -0.015em; color: #fff; }
+.dd.is-js .tr--subs .sn { display: none; cursor: auto; }
+.dd.is-js .tr--subs .sn.is-cur { display: inline; opacity: 1; animation: dd-sub 0.35s ease both; }
+.dd.is-js .tr--subs .sn:hover { color: inherit; }
+@keyframes dd-sub { from { opacity: 0; } to { opacity: 1; } }
+
+/* 4 · Voices: the people interviewed, in four groups */
+.dd-voices { --bg: #141414; }
+.dd-voices__title { margin-top: var(--s3); font: 600 clamp(56px, 7.6vw, 128px)/0.86 var(--cond); text-transform: uppercase; }
+.dd-voices__line { max-width: 52ch; margin-top: var(--s3); font-size: var(--t-m); line-height: 1.3; letter-spacing: -0.015em; color: var(--soft); }
+.dd-voices__groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s6); margin-top: var(--s7); }
+.dd-group__name { padding-bottom: var(--s3); border-bottom: 1px solid var(--rule); font: 600 17px/1.1 var(--cond); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.dd-people { display: grid; row-gap: var(--s5); margin: var(--s5) 0 0; padding: 0; list-style: none; }
+.dd-person__name { display: block; font: 600 28px/1 var(--cond); letter-spacing: 0.01em; text-transform: uppercase; }
+.dd-person__role { display: block; margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--soft); }
+.dd-person__eps { display: block; margin-top: 14px; font: 500 15px/1.2 var(--cond); letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); font-variant-numeric: tabular-nums; }
+.dd-dots { display: inline-flex; gap: 4px; margin-right: 10px; vertical-align: 1px; }
+.dd-dots i { width: 7px; height: 7px; border: 1px solid var(--faint); border-radius: 50%; }
+.dd-dots i.on { border-color: #fff; background: #fff; }
+
+/* The player (js/podcast.js turns the native <audio> into this; without JavaScript the native controls show) */
+.pl { display: flex; align-items: center; gap: var(--s2); }
+.pl audio { width: 100%; max-width: 420px; }
+.pl.is-js audio { display: none; }
+.pl__ui { display: contents; }
+.pl__ui[hidden] { display: none; }
+.pl__btn { position: relative; flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--bg, var(--red)); cursor: pointer; transition: transform 0.15s ease; }
+.pl__btn:hover { transform: scale(1.06); }
+.pl__btn:active { transform: scale(0.96); }
+.pl__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.pl__btn svg { width: 18px; height: 18px; fill: currentColor; }
+.pl__btn .i-pause, .pl.is-playing .pl__btn .i-play { display: none; }
+.pl.is-playing .pl__btn .i-pause { display: block; }
+.pl__btn .i-play { margin-left: 3px; } /* a triangle looks centred a little to the right of the circle's centre */
+.pl--big .pl__btn { width: 88px; height: 88px; }
+.pl--big .pl__btn svg { width: 30px; height: 30px; }
+.pl--big .pl__btn .i-play { margin-left: 5px; }
+.pl__track { position: relative; flex: 1; height: 24px; }
+.pl__track::before, .pl__fill { content: ""; position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; }
+.pl__track::before { right: 0; background: var(--rule); }
+.pl__fill { width: calc(var(--p, 0) * 100%); background: #fff; }
+.pl__seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.pl__seek:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pl__seek::-webkit-slider-runnable-track { height: 24px; background: none; }
+.pl__seek::-moz-range-track { height: 24px; background: none; }
+.pl__seek::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: 6px; border: 0; border-radius: 50%; background: #fff; opacity: 0; transition: opacity 0.15s; -webkit-appearance: none; appearance: none; }
+.pl__seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; opacity: 0; transition: opacity 0.15s; }
+.pl:hover .pl__seek::-webkit-slider-thumb, .pl.is-playing .pl__seek::-webkit-slider-thumb, .pl__seek:focus-visible::-webkit-slider-thumb { opacity: 1; }
+.pl:hover .pl__seek::-moz-range-thumb, .pl.is-playing .pl__seek::-moz-range-thumb, .pl__seek:focus-visible::-moz-range-thumb { opacity: 1; }
+.pl__time { flex: none; min-width: 4.6em; font: 500 17px/1 var(--cond); letter-spacing: 0.04em; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.pl__cc { flex: none; padding: 5px 10px 4px; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--soft); font: 600 14px/1.1 var(--cond); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.pl__cc:hover { border-color: #fff; color: #fff; }
+.pl__cc[aria-expanded="true"] { border-color: #fff; background: #fff; color: var(--bg, var(--red)); }
+
+/* A small player that follows the reader while a clip plays out of view */
+.dd-mini { position: fixed; left: 50%; bottom: var(--s3); z-index: 20; display: flex; align-items: center; gap: var(--s2); max-width: calc(100vw - 2 * var(--s3)); padding: 8px var(--s3) 8px 8px; border-radius: 999px; background: #141414; color: #fff; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); transform: translateX(-50%); }
+.dd-mini[hidden] { display: none; }
+.dd-mini__btn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--red); color: #fff; cursor: pointer; }
+.dd-mini__btn svg { width: 16px; height: 16px; fill: currentColor; }
+.dd-mini__btn .i-play { margin-left: 2px; }
+.dd-mini__btn .i-pause, .dd-mini.is-playing .dd-mini__btn .i-play { display: none; }
+.dd-mini.is-playing .dd-mini__btn .i-pause { display: block; }
+.dd-mini__where { overflow: hidden; font: 600 18px/1.1 var(--cond); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; color: #fff; text-decoration: none; }
+.dd-mini__where:hover, .dd-mini__where:focus-visible { color: #fff; text-decoration: underline; }
+.dd a:hover { color: #fff; } /* the site darkens links on hover (main a:hover): not on the podcast's dark grounds */
+.dd-mini__bar { position: relative; flex: none; width: 96px; height: 2px; background: rgba(255, 255, 255, 0.28); }
+.dd-mini__fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: #fff; }
+@media (prefers-reduced-motion: no-preference) { .dd-mini:not([hidden]) { animation: dd-up 0.3s ease both; } }
+@keyframes dd-up { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl__btn, .pl__seek::-webkit-slider-thumb, .pl__seek::-moz-range-thumb, .dd-jump a, .dd.is-js .tr .sn { transition: none; }
+  .pl__btn:hover, .pl__btn:active { transform: none; }
+  .tr.is-open, .dd.is-js .tr--subs .sn.is-cur { animation: none; }
+}
+@media (max-width: 1200px) {
+  .dd-voices__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1000px) {
+  .dd-how__cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); }
+  .dd-ep { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); }
+  .dd-ep__cover { grid-row: 1; }
+  .dd-ep__head { grid-column: 2; align-self: end; }
+  .dd-ep__text, .dd-clips { grid-column: 1 / -1; }
+  .dd-ep__title { font-size: clamp(48px, 9vw, 96px); }
+}
+@media (max-width: 600px) {
+  .dd-jump { flex-direction: column; align-items: flex-start; gap: var(--s1); margin-top: var(--s5); }
+  .dd-key { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s6); }
+  .dd-key img { object-position: 0% 50%; }
+  .dd-band { padding-block: var(--s7); }
+  .part--light { padding-top: var(--s7); }
+  .dd-trailer.pl { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "btn name name" "btn line line" "bar bar time" "cc cc cc"; column-gap: var(--s3); margin-top: var(--s6); padding-top: var(--s4); }
+  .dd-trailer .pl__cc { justify-self: start; }
+  .dd-trailer__name { font-size: 26px; }
+  .dd-trailer__line { font-size: 16px; }
+  .pl--big .pl__btn { width: 64px; height: 64px; }
+  .pl--big .pl__btn svg { width: 22px; height: 22px; }
+  .dd-how__t { font-size: 40px; }
+  .dd-ep { grid-template-columns: minmax(0, 1fr); padding-block: var(--s7); }
+  .dd-ep__cover { grid-row: auto; width: 72%; margin-bottom: var(--s4); }
+  .dd-ep__head { grid-column: 1; }
+  .dd-ep__title { font-size: clamp(48px, 16vw, 72px); }
+  .dd-clips { grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); margin-top: var(--s6); }
+  .dd-voices__groups { grid-template-columns: minmax(0, 1fr); row-gap: var(--s6); margin-top: var(--s6); }
+  .dd-mini__bar { display: none; }
+}
+@media print {
+  .dd { color: var(--ink); } .dd-band { background: none; } .dd-band::after, .dd-key::after, .dd-sparks, .pl, .tr__langs, .dd-mini { display: none; }
+  .dd.is-js .tr:not(.is-open), .dd.is-js .tr__en { display: block; }
+}
+
+/* The page in Catalan or Spanish (js/podcast-lang.js, 12 Dec 2026): the switch under the two pills; in Catalan the
+   episode titles are already the originals, so the small Catalan line under them goes */
+html[lang="ca"] .dd-ep__orig { display: none; }

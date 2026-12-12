@@ -1,7 +1,10 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var PX = 7, SPEED = 0.5, BAND = 160, ANGLE = 0.471, WAVE = 0.8, JITTER = 0.229;
-  var COLS = [[0, 12, 110], [0, 20, 160], [18, 40, 182], [0, 16, 136]];
+  var LIGHT = [[0, 12, 110], [0, 20, 160], [18, 40, 182], [0, 16, 136]];
+  var DARK = [[4, 8, 40], [8, 14, 60], [15, 25, 84], [6, 11, 48]];
+  var COLS = LIGHT;
+  function scheme() { return getComputedStyle(document.documentElement).colorScheme.indexOf("dark") > -1 ? "dark" : "light"; }
   var CALM = 0.5;
   var FEATHER = 150;
   var STEP = 3;
@@ -56,7 +59,8 @@
 
   function prepare(f) {
     var W = f.cv.clientWidth, H = f.cv.clientHeight, rects = textRects(f);
-    var sig = [W, H].concat(rects.map(function (q) { return q.map(Math.round).join(); })).join();
+    var sch = scheme(); COLS = sch === "dark" ? DARK : LIGHT;
+    var sig = [W, H, sch].concat(rects.map(function (q) { return q.map(Math.round).join(); })).join();
     if (sig === f.sig) return false;
     f.sig = sig;
     f.cv.width = W; f.cv.height = H; f.ctx.imageSmoothingEnabled = false;
@@ -139,4 +143,8 @@
   if (hero) makeField(hero, 0);
   if (foot) makeField(foot, 37.3);
   if (!fields.length) toggle.remove();
+  function retheme() { fields.forEach(function (f) { if (prepare(f)) draw(f); }); }
+  document.addEventListener("themechange", retheme);
+  var sysDark = window.matchMedia("(prefers-color-scheme: dark)");
+  if (sysDark.addEventListener) sysDark.addEventListener("change", retheme);
 })();
