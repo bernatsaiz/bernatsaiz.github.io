@@ -59,7 +59,9 @@
 .stage[data-stage="ddb-03"] > .fr:nth-child(1) { left: 5.956%; top: 4.500%; width: 88.089%; }
 .stage[data-stage="ddb-04"] > .fr:nth-child(1) { left: 5.956%; top: 4.500%; width: 88.089%; }
 .stage[data-stage="ddb-02"] > .fr:nth-child(1) { left: 5.956%; top: 4.500%; width: 88.089%; }
-.stage[data-stage="us-00"] > .fr:nth-child(1) { left: 10.054%; top: 4.500%; width: 79.893%; }
+.stage[data-stage="us-00"] > .fr:nth-child(1) { left: 4.538%; top: 4.500%; width: 67.603%; }
+.stage[data-stage="us-00"] > .fr:nth-child(2) { left: 61.243%; top: 33.335%; width: 16.679%; }
+.stage[data-stage="us-00"] > .fr:nth-child(3) { left: 78.783%; top: 27.488%; width: 16.679%; }
 .stage[data-stage="forbes-01"] > .fr:nth-child(1) { left: 8.351%; top: 4.500%; width: 40.792%; }
 .stage[data-stage="forbes-01"] > .fr:nth-child(2) { left: 50.857%; top: 4.500%; width: 40.792%; }
 .stage[data-stage="forbes-03"] > .fr:nth-child(1) { left: 8.351%; top: 4.500%; width: 40.792%; }
